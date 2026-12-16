@@ -1,92 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Costa College Iquique — Educación Bilingüe de Excelencia</title>
-  <meta name="description" content="Costa College Iquique. Colegio bilingüe con niveles Infant, Junior y Senior School. Formación integral de excelencia en Iquique, Chile.">
+  <meta name="description"
+    content="Costa College Iquique. Colegio bilingüe con niveles Infant, Junior y Senior School. Formación integral de excelencia en Iquique, Chile.">
   <link rel="stylesheet" href="styles/main.css">
-  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/home.css?v=1.2">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
 </head>
+
 <body>
 
-  <!-- Quick Links Bar -->
-  <div class="quick-bar">
-    <div class="quick-bar-inner">
-      <a href="https://costacollege.cl/iquique/circulares/" target="_blank">📋 Circulares</a>
-      <a href="https://schoolnet.colegium.com/webapp/es_CL/login" target="_blank">🖥️ SchoolNet</a>
-      <a href="https://costacollege.cl/iquique/admision/" target="_blank">📝 Admisión</a>
-    </div>
-  </div>
+  <div id="header-placeholder"></div>
 
-  <!-- Header -->
-  <header class="site-header" id="header">
-    <div class="header-inner">
-      <a href="/" class="logo">
-        <div class="logo-icon">CC</div>
-        <div class="logo-text">Costa <span>College</span></div>
-      </a>
-
-      <nav class="main-nav" id="mainNav">
-        <a href="/" class="active">Inicio</a>
-        
-        <div class="nav-dropdown">
-          <a href="#">Quiénes Somos ▾</a>
-          <div class="nav-dropdown-menu">
-            <a href="https://costacollege.cl/iquique/quienes-somos-2/">Misión y Visión</a>
-            <a href="https://costacollege.cl/iquique/director/">Mensaje del Director</a>
-            <a href="https://costacollege.cl/iquique/equipo-directivo/">Equipo Directivo</a>
-            <a href="https://costacollege.cl/iquique/profesores/">Docentes</a>
-            <a href="https://costacollege.cl/iquique/equipo-de-apoyo/">Convivencia Escolar</a>
-          </div>
-        </div>
-
-        <div class="nav-dropdown">
-          <a href="#">Ciclos ▾</a>
-          <div class="nav-dropdown-menu">
-            <a href="https://costacollege.cl/iquique/infant-school/">Infant School</a>
-            <a href="https://costacollege.cl/iquique/junior-school/">Junior School</a>
-            <a href="https://costacollege.cl/iquique/senior-school/">Senior School</a>
-          </div>
-        </div>
-
-        <a href="https://costacollege.cl/iquique/noticias/">Noticias</a>
-        <a href="#documentos">Documentos</a>
-        <a href="#contacto">Contacto</a>
-        <a href="intranet/" class="nav-cta">🔒 Intranet</a>
-      </nav>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <div class="hero-slider" id="heroSlider">
-      <div class="hero-slide active">
-        <img src="assets/images/hero-1.webp" alt="Costa College" class="hero-slide-bg" onerror="this.style.display='none'">
-      </div>
-      <div class="hero-slide">
-        <img src="assets/images/hero-2.webp" alt="Estudiantes" class="hero-slide-bg" onerror="this.style.display='none'">
-      </div>
-      <div class="hero-slide">
-        <img src="assets/images/hero-3.webp" alt="Campus" class="hero-slide-bg" onerror="this.style.display='none'">
-      </div>
-    </div>
-    <div class="hero-overlay"></div>
-    
+  <!-- Hero Intro -->
+  <section class="hero-intro" id="heroIntro">
     <div class="container">
       <div class="hero-content">
         <div class="hero-badge">🎓 Educación Bilingüe desde 2018</div>
         <h1>Formando el <span>futuro</span> con excelencia</h1>
-        <p class="hero-subtitle">En Infant School, creemos firmemente que un niño feliz es un niño exitoso. Ofrecemos un ambiente positivo y estimulante donde nuestros estudiantes aprenden, juegan y comparten.</p>
         <div class="hero-actions">
           <a href="https://costacollege.cl/iquique/admision/" class="btn btn-primary btn-lg">Proceso de Admisión</a>
           <a href="#niveles" class="btn btn-secondary btn-lg">Conocer Más →</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Hero Slider -->
+  <section class="hero" id="hero">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active">
+        <div class="hero-slide-blur-bg" style="background-image: url('assets/images/hero-1.jpeg');"></div>
+        <img src="assets/images/hero-1.jpeg" alt="Colegio Costa College — Admisión 2026" class="hero-slide-bg"
+          onerror="this.style.display='none'">
+      </div>
+      <div class="hero-slide">
+        <div class="hero-slide-blur-bg" style="background-image: url('assets/images/hero-2.jpg');"></div>
+        <img src="assets/images/hero-2.jpg" alt="Admisión 2026 — Infant School" class="hero-slide-bg"
+          onerror="this.style.display='none'">
+      </div>
+      <div class="hero-slide">
+        <div class="hero-slide-blur-bg" style="background-image: url('assets/images/hero-3.png');"></div>
+        <img src="assets/images/hero-3.png" alt="Redes Sociales Costa College" class="hero-slide-bg"
+          onerror="this.style.display='none'">
+      </div>
+    </div>
+
+    <!-- Arrows for carrusel -->
+    <div class="hero-arrows">
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Anterior">◀</button>
+      <button class="hero-arrow next" id="heroNext" aria-label="Siguiente">▶</button>
     </div>
 
     <div class="hero-dots" id="heroDots">
@@ -125,7 +93,12 @@
           <div class="info-icon">📍</div>
           <div class="info-text">
             <h4>Dirección</h4>
-            <p>Av. José F. Vergara N° 3285, Iquique</p>
+            <p>
+              <a href="https://www.google.com/maps/place/Jos%C3%A9+Francisco+Vergara+3285,+Iquique,+Tarapac%C3%A1/@-20.2516681,-70.1340326,17z"
+                target="_blank" rel="noopener noreferrer" class="info-address-link">
+                Av. José F. Vergara N° 3285, Iquique
+              </a>
+            </p>
           </div>
         </div>
       </div>
@@ -140,26 +113,32 @@
         <p>Acompañamos a nuestros estudiantes en cada etapa de su desarrollo integral</p>
       </div>
       <div class="levels-grid">
-        <a href="https://costacollege.cl/iquique/infant-school/" class="level-card animate-on-scroll">
-          <img src="assets/images/infant.webp" alt="Infant School" class="level-card-bg" onerror="this.parentElement.style.background='linear-gradient(135deg, #1a4a6e, #0a1628)'">
+        <a href="infant-school.html" class="level-card animate-on-scroll">
+          <img src="assets/images/infant-card.png" alt="Infant School" class="level-card-bg"
+            style="object-position: center bottom;"
+            onerror="this.parentElement.style.background='linear-gradient(135deg, #1a4a6e, #0a1628)'">
           <div class="level-card-overlay"></div>
           <div class="level-card-content">
             <h3>Infant School</h3>
-            <p>Pre-Kinder a 2° Básico. Inmersión bilingüe temprana en un ambiente cálido y estimulante.</p>
+            <p>Pre-Kinder a Kinder. Inmersión bilingüe temprana en un ambiente cálido y estimulante.</p>
             <span class="level-card-link">Explorar →</span>
           </div>
         </a>
-        <a href="https://costacollege.cl/iquique/junior-school/" class="level-card animate-on-scroll">
-          <img src="assets/images/junior.webp" alt="Junior School" class="level-card-bg" onerror="this.parentElement.style.background='linear-gradient(135deg, #2d5a3d, #0a1628)'">
+        <a href="junior-school.html" class="level-card animate-on-scroll">
+          <img src="assets/images/junior-card.jpg" alt="Junior School" class="level-card-bg"
+            style="object-position: center 10%;"
+            onerror="this.parentElement.style.background='linear-gradient(135deg, #2d5a3d, #0a1628)'">
           <div class="level-card-overlay"></div>
           <div class="level-card-content">
             <h3>Junior School</h3>
-            <p>3° a 6° Básico. Consolidación académica con enfoque bilingüe y desarrollo de habilidades.</p>
+            <p>1° a 6° Básico. Consolidación académica con enfoque bilingüe y desarrollo de habilidades.</p>
             <span class="level-card-link">Explorar →</span>
           </div>
         </a>
-        <a href="https://costacollege.cl/iquique/senior-school/" class="level-card animate-on-scroll">
-          <img src="assets/images/senior.webp" alt="Senior School" class="level-card-bg" onerror="this.parentElement.style.background='linear-gradient(135deg, #4a2d5a, #0a1628)'">
+        <a href="senior-school.html" class="level-card animate-on-scroll">
+          <img src="assets/images/senior-card.jpg" alt="Senior School" class="level-card-bg"
+            style="object-position: center 10%;"
+            onerror="this.parentElement.style.background='linear-gradient(135deg, #4a2d5a, #0a1628)'">
           <div class="level-card-overlay"></div>
           <div class="level-card-content">
             <h3>Senior School</h3>
@@ -168,6 +147,12 @@
           </div>
         </a>
       </div>
+
+      <!-- TOEFL Certification Banner -->
+      <div class="certification-banner-wrapper animate-on-scroll">
+        <img src="assets/images/toefl-banner.jpg" alt="Certificación TOEFL Junior Costa College"
+          class="certification-banner-img">
+      </div>
     </div>
   </section>
 
@@ -175,17 +160,19 @@
   <section class="section-about" id="mision">
     <div class="container">
       <div class="about-grid">
-        <div class="about-image animate-on-scroll">
-          <img src="assets/images/about.webp" alt="Costa College Campus" onerror="this.style.background='linear-gradient(135deg, var(--navy-light), var(--navy))'; this.style.display='block'">
-          <div class="about-image-accent">
-            <div class="number">2018</div>
-            <div class="label">Programa Bilingüe</div>
-          </div>
+        <div class="about-image animate-on-scroll"
+          style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: var(--radius-2xl); box-shadow: var(--shadow-lg);">
+          <iframe src="https://www.youtube.com/embed/vHClQMqpm54" title="Mensaje del Director" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+          </iframe>
         </div>
         <div class="about-content animate-on-scroll">
           <h2>Mensaje del <span>Director</span></h2>
-          <p>Queremos ser parte del crecimiento integral de sus hijos, acompañándolos en cada paso de su camino educativo. Nuestro compromiso es ofrecer una educación de excelencia en un ambiente bilingüe.</p>
-          <p>Adoptando la modalidad bilingüe desde el año 2018, contemplamos un programa de inmersión en el idioma inglés que prepara a nuestros estudiantes para un mundo globalizado.</p>
+          <p>Queremos ser parte del crecimiento integral de sus hijos, acompañándolos en cada paso de su camino
+            educativo. Nuestro compromiso es ofrecer una educación de excelencia en un ambiente bilingüe.</p>
+          <p>Adoptando la modalidad bilingüe desde el año 2018, contemplamos un programa de inmersión en el idioma
+            inglés que prepara a nuestros estudiantes para un mundo globalizado.</p>
           <p><strong>Mr. Marcos Rojas E.</strong><br><em>Director Costa College</em></p>
           <div class="about-features">
             <div class="about-feature">
@@ -217,9 +204,11 @@
         <h2>Costa al Día</h2>
         <p>Las últimas noticias y actividades de nuestra comunidad escolar</p>
       </div>
-      <div class="news-grid">
-        <a href="https://costacollege.cl/iquique/2025/12/04/costa-al-dia-diciembre/" class="news-card animate-on-scroll" target="_blank">
-          <div class="news-card-img">📰</div>
+      <div class="news-grid" id="featuredNewsGrid">
+        <a href="noticias.html?id=diciembre-2025" class="news-card animate-on-scroll">
+          <div class="news-card-img">
+            <img src="assets/images/costa-al-dia.png" alt="Costa al Día Logo">
+          </div>
           <div class="news-card-body">
             <div class="news-card-date">Diciembre 2025</div>
             <h3>Costa al Día — Edición Diciembre</h3>
@@ -227,8 +216,10 @@
             <span class="news-card-link">Leer más →</span>
           </div>
         </a>
-        <a href="https://costacollege.cl/iquique/2025/12/04/costa-al-dia-noviembre-edicion-despedida-4to-medio/" class="news-card animate-on-scroll" target="_blank">
-          <div class="news-card-img">🎓</div>
+        <a href="noticias.html?id=despedida-4to-medio" class="news-card animate-on-scroll">
+          <div class="news-card-img">
+            <img src="assets/images/costa-al-dia.png" alt="Costa al Día Logo">
+          </div>
           <div class="news-card-body">
             <div class="news-card-date">Noviembre 2025</div>
             <h3>Despedida 4to Medio</h3>
@@ -236,8 +227,10 @@
             <span class="news-card-link">Leer más →</span>
           </div>
         </a>
-        <a href="https://costacollege.cl/iquique/2025/09/11/costa-al-dia-septiembre/" class="news-card animate-on-scroll" target="_blank">
-          <div class="news-card-img">🇨🇱</div>
+        <a href="noticias.html?id=septiembre-2025" class="news-card animate-on-scroll">
+          <div class="news-card-img">
+            <img src="assets/images/costa-al-dia.png" alt="Costa al Día Logo">
+          </div>
           <div class="news-card-body">
             <div class="news-card-date">Septiembre 2025</div>
             <h3>Costa al Día — Edición Septiembre</h3>
@@ -245,6 +238,9 @@
             <span class="news-card-link">Leer más →</span>
           </div>
         </a>
+      </div>
+      <div class="news-actions animate-on-scroll" style="margin-top: var(--space-10); text-align: center;">
+        <a href="noticias.html" class="btn btn-outline-gold">Más Noticias →</a>
       </div>
     </div>
   </section>
@@ -257,42 +253,50 @@
         <p>Acceda a nuestros documentos oficiales y reglamentos</p>
       </div>
       <div class="docs-grid">
-        <a href="https://costacollege.cl/iquique/wp-content/uploads/2026/04/Proyecto-Educativo-Institucional-2026-1.pdf" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/wp-content/uploads/2026/04/Proyecto-Educativo-Institucional-2026-1.pdf"
+          class="doc-card animate-on-scroll" target="_blank">
           <div class="doc-icon">📄</div>
           <h4>PEI 2026</h4>
           <p>Proyecto Educativo Institucional</p>
         </a>
-        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/04/Reglamento-Interno-de-Convivencia-Escolar-2025.pdf" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/04/Reglamento-Interno-de-Convivencia-Escolar-2025.pdf"
+          class="doc-card animate-on-scroll" target="_blank">
           <div class="doc-icon">📋</div>
           <h4>Manual de Convivencia</h4>
           <p>Reglamento Interno 2025</p>
         </a>
-        <a href="https://costacollege.cl/iquique/wp-content/uploads/2026/04/Reglamento-de-Evaluacion-Calificacion-y-Promocion-2026.pdf" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/wp-content/uploads/2026/04/Reglamento-de-Evaluacion-Calificacion-y-Promocion-2026.pdf"
+          class="doc-card animate-on-scroll" target="_blank">
           <div class="doc-icon">📊</div>
           <h4>Reglamento de Evaluación</h4>
           <p>Calificación y Promoción 2026</p>
         </a>
-        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/05/PISE-COSTA-COLLEGE-2025.pdf" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/05/PISE-COSTA-COLLEGE-2025.pdf"
+          class="doc-card animate-on-scroll" target="_blank">
           <div class="doc-icon">🛡️</div>
           <h4>PISE 2025</h4>
           <p>Plan Integral de Seguridad</p>
         </a>
-        <a href="https://costacollege.cl/iquique/bilinguismo-costa-college-2/" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/bilinguismo-costa-college-2/" class="doc-card animate-on-scroll"
+          target="_blank">
           <div class="doc-icon">🌎</div>
           <h4>Bilingüismo</h4>
           <p>Programa Costa College</p>
         </a>
-        <a href="https://costacollege.cl/iquique/lista-de-utiles-2024/" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/lista-de-utiles-2024/" class="doc-card animate-on-scroll"
+          target="_blank">
           <div class="doc-icon">✏️</div>
           <h4>Lista de Útiles</h4>
           <p>Año 2026</p>
         </a>
-        <a href="https://costacollege.cl/iquique/horarios-de-clases-2024/" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/horarios-de-clases-2024/" class="doc-card animate-on-scroll"
+          target="_blank">
           <div class="doc-icon">🕐</div>
           <h4>Horarios de Clases</h4>
           <p>Año 2026</p>
         </a>
-        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/05/PROTOCOLO-DEC.pdf" class="doc-card animate-on-scroll" target="_blank">
+        <a href="https://costacollege.cl/iquique/wp-content/uploads/2025/05/PROTOCOLO-DEC.pdf"
+          class="doc-card animate-on-scroll" target="_blank">
           <div class="doc-icon">📑</div>
           <h4>Protocolo DEC</h4>
           <p>Costa College 2025</p>
@@ -315,7 +319,12 @@
             <div class="contact-item-icon">📍</div>
             <div>
               <h4>Dirección</h4>
-              <p>Av. José Francisco Vergara N° 3285<br>Iquique, Chile</p>
+              <p>
+                <a href="https://www.google.com/maps/place/Jos%C3%A9+Francisco+Vergara+3285,+Iquique,+Tarapac%C3%A1/@-20.2516681,-70.1340326,17z"
+                  target="_blank" rel="noopener noreferrer">
+                  Av. José Francisco Vergara N° 3285<br>Iquique, Chile
+                </a>
+              </p>
             </div>
           </div>
           <div class="contact-item">
@@ -342,7 +351,12 @@
             <div class="contact-item-icon">📍</div>
             <div>
               <h4>Dirección</h4>
-              <p>Av. José Francisco Vergara N° 3241<br>Iquique, Chile</p>
+              <p>
+                <a href="https://www.google.com/maps/place/Jos%C3%A9+Francisco+Vergara+3241,+Iquique,+Tarapac%C3%A1/@-20.2520638,-70.1341077,17z"
+                  target="_blank" rel="noopener noreferrer">
+                  Av. José Francisco Vergara N° 3241<br>Iquique, Chile
+                </a>
+              </p>
             </div>
           </div>
           <div class="contact-item">
@@ -364,57 +378,16 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="/" class="logo">
-            <div class="logo-icon">CC</div>
-            <div class="logo-text">Costa <span>College</span></div>
-          </a>
-          <p>Educación bilingüe de excelencia en Iquique, Chile. Formando el futuro con valores, conocimiento y habilidades para la vida.</p>
-          <div class="footer-social">
-            <a href="https://www.instagram.com/costa_college_oficial/" target="_blank" title="Instagram">📸</a>
-            <a href="https://www.instagram.com/infantcostacollege/" target="_blank" title="Instagram Infant">🏫</a>
-            <a href="https://www.instagram.com/costa.al.dia/" target="_blank" title="Costa al Día">📰</a>
-            <a href="https://www.facebook.com/people/Cgpa-Costa/pfbid02MvwkhmEjjgA6D2KUrZ8vDW85cjYLv8GqGDQ76g7xQopecGE2GcML6aSosBeYCXTl/" target="_blank" title="Facebook">👥</a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Ciclos</h4>
-          <ul>
-            <li><a href="https://costacollege.cl/iquique/infant-school/">Infant School</a></li>
-            <li><a href="https://costacollege.cl/iquique/junior-school/">Junior School</a></li>
-            <li><a href="https://costacollege.cl/iquique/senior-school/">Senior School</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Departamentos</h4>
-          <ul>
-            <li><a href="https://costacollege.cl/iquique/departamento-de-convivencia-escolar/">Convivencia Escolar</a></li>
-            <li><a href="https://costacollege.cl/iquique/departamento-de-ingles-y-plan-bilingue/">Inglés y Bilingüismo</a></li>
-            <li><a href="https://costacollege.cl/iquique/departamento-de-talleres-extra-escolares/">Talleres Extraescolares</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Comunidad</h4>
-          <ul>
-            <li><a href="https://costacollege.cl/iquique/ceal/">CEAL</a></li>
-            <li><a href="https://costacollege.cl/iquique/centro-de-padres/">Centro de Padres</a></li>
-            <li><a href="https://costacollege.cl/iquique/noticias/">Noticias</a></li>
-            <li><a href="intranet/">Intranet</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Costa College Iquique. Todos los derechos reservados.</p>
-      </div>
-    </div>
-  </footer>
+  <div id="footer-placeholder"></div>
 
   <div class="toast-container" id="toastContainer"></div>
 
+  <!-- Firebase SDK Compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/components.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

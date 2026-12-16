@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración — Intranet Costa College</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/intranet.css">
+  <link rel="icon" href="../assets/images/logo.png" type="image/png">
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div>
+
+  <div class="dashboard" id="dashboardApp" style="display:none;">
+    <!-- Dashboard Header -->
+    <header class="dash-header">
+      <div class="dash-header-left">
+        <a href="../" class="logo" style="display: flex; align-items: center;">
+          <img src="../assets/images/logo.png" alt="Costa College" style="height: 40px; width: auto;">
+        </a>
+        <nav class="dash-nav">
+          <a href="inventario.html">📦 Inventario</a>
+          <a href="reservas.html">📅 Reservas</a>
+          <a href="admin.html" class="active">⚙️ Administración</a>
+        </nav>
+      </div>
+      <div class="dash-user">
+        <div class="dash-user-info">
+          <span class="dash-user-name" id="userName">Administrador</span>
+          <span class="dash-user-role" id="userRole">admin</span>
+        </div>
+        <div class="dash-user-avatar" id="userAvatar">A</div>
+        <button class="dash-logout" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="dash-content">
+      <div class="dash-title">
+        <h1>⚙️ Panel de Administración</h1>
+        <p>Gestión de usuarios, revisión global de reservas y mantenimiento del sistema</p>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="tabUsuarios">👥 Usuarios</button>
+        <button class="admin-tab" data-tab="tabTodasReservas">📅 Todas las Reservas</button>
+        <button class="admin-tab" data-tab="tabMantenimiento">🔧 Mantenimiento</button>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="admin-section active" id="tabUsuarios">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-4);">
+          <h3 style="font-family:var(--font-body);">Gestión de Usuarios</h3>
+          <button class="btn btn-primary btn-sm" onclick="showCreateUserModal()">+ Crear Usuario</button>
+        </div>
+        <table class="data-table" id="usersTable">
+          <thead>
+            <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="usersBody">
+            <tr><td colspan="5" class="text-center text-muted">Cargando usuarios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- All Reservations Tab -->
+      <div class="admin-section" id="tabTodasReservas">
+        <div style="display:flex; gap:var(--space-4); margin-bottom:var(--space-4); flex-wrap:wrap; align-items:flex-end;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Fecha</label>
+            <input type="date" id="adminFiltroFecha" class="form-input" style="width:180px;">
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label">Dependencia</label>
+            <select id="adminFiltroDep" class="form-select" style="width:220px;">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <button class="btn btn-navy btn-sm" onclick="loadAllReservations()">Buscar</button>
+        </div>
+        <table class="data-table" id="allReservasTable">
+          <thead>
+            <tr><th>Fecha</th><th>Dependencia</th><th>Bloque</th><th>Horario</th><th>Profesor</th><th>Curso</th><th>Asignatura</th><th>Actividad</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="allReservasBody">
+            <tr><td colspan="9" class="text-center text-muted">Use los filtros para buscar reservas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Maintenance Tab -->
+      <div class="admin-section" id="tabMantenimiento">
+        <div class="stat-card" style="max-width:500px;">
+          <div class="stat-icon orange">🧹</div>
+          <div>
+            <h4 style="font-family:var(--font-body); font-weight:600; margin-bottom:var(--space-2);">Limpieza Manual</h4>
+            <p class="text-sm text-muted" style="margin-bottom:var(--space-3);">Elimina reservas con fecha pasada. El cron automático se ejecuta cada Domingo a las 23:59.</p>
+            <button class="btn btn-danger btn-sm" onclick="runManualCleanup()">Ejecutar Limpieza</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal-overlay" id="editUserModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Editar Usuario</h2>
+        <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+      </div>
+      <form id="editUserForm">
+        <input type="hidden" id="editUid">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" id="editUserName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="editUserEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rol</label>
+          <select id="editUserRole" class="form-select">
+            <option value="profesor">Profesor</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <select id="editUserStatus" class="form-select">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Guardar Cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal-overlay" id="changePasswordModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Cambiar Contraseña</h2>
+        <button class="modal-close" onclick="closeModal('changePasswordModal')">&times;</button>
+      </div>
+      <form id="changePasswordForm">
+        <input type="hidden" id="cpUid">
+        <div class="form-group">
+          <label class="form-label">Nueva Contraseña</label>
+          <input type="password" id="cpNewPassword" class="form-input" placeholder="Mínimo 6 caracteres" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Actualizar Contraseña</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create User Modal -->
+  <div class="modal-overlay" id="createUserModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Crear Nuevo Usuario</h2>
+        <button class="modal-close" onclick="closeModal('createUserModal')">&times;</button>
+      </div>
+      <form id="createUserForm">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input type="text" id="newUserName" class="form-input" placeholder="Juan Pérez" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" id="newUserEmail" class="form-input" placeholder="jperez@costacollege.cl" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input type="password" id="newUserPassword" class="form-input" placeholder="Mínimo 6 caracteres" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rol</label>
+          <select id="newUserRole" class="form-select">
+            <option value="profesor">Profesor</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Crear Usuario</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

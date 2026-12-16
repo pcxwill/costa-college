@@ -15,6 +15,7 @@ const { initializeFirebase } = require('./config/firebase');
 const createAuthMiddleware = require('./middleware/auth');
 const createReservasController = require('./controllers/reservas.controller');
 const createAdminController = require('./controllers/admin.controller');
+const createInventarioController = require('./controllers/inventario.controller');
 const { iniciarCronLimpieza, ejecutarLimpiezaManual } = require('./cron/cleanup');
 const { BLOQUES_HORARIOS, DEPENDENCIAS } = require('./config/constants');
 
@@ -60,6 +61,7 @@ app.use('/api/', limiter);
 // ── Controladores ───────────────────────────────────────────────────
 const reservasCtrl = createReservasController(db);
 const adminCtrl = createAdminController(db, firebaseAuth, isMock);
+const inventarioCtrl = createInventarioController(db, isMock);
 const authMiddleware = createAuthMiddleware(firebaseAuth, isMock);
 
 // ── Rutas Públicas ──────────────────────────────────────────────────
@@ -94,6 +96,12 @@ app.delete('/api/admin/usuarios/:uid', authMiddleware, adminCtrl.requireAdmin, a
 app.delete('/api/admin/usuarios/:uid/permanente', authMiddleware, adminCtrl.requireAdmin, adminCtrl.eliminarUsuarioPermanente);
 app.delete('/api/admin/reservas/:id', authMiddleware, adminCtrl.requireAdmin, adminCtrl.eliminarReserva);
 app.get('/api/admin/estadisticas', authMiddleware, adminCtrl.requireAdmin, adminCtrl.estadisticas);
+
+// ── Rutas de Inventario (requieren JWT + rol admin) ─────────────────
+app.get('/api/inventario', authMiddleware, adminCtrl.requireAdmin, inventarioCtrl.listar);
+app.post('/api/inventario', authMiddleware, adminCtrl.requireAdmin, inventarioCtrl.crear);
+app.put('/api/inventario/:id', authMiddleware, adminCtrl.requireAdmin, inventarioCtrl.actualizar);
+app.delete('/api/inventario/:id', authMiddleware, adminCtrl.requireAdmin, inventarioCtrl.eliminar);
 
 // Limpieza manual (solo admin)
 app.post('/api/admin/limpieza', authMiddleware, adminCtrl.requireAdmin, async (req, res) => {

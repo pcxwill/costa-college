@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario Tecnológico — Intranet Costa College</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/intranet.css">
+  <link rel="icon" href="../assets/images/logo.png" type="image/png">
+  <style>
+    .inv-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border, #e2e8f0);
+      padding-bottom: 0.75rem;
+    }
+    .inv-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid var(--border, #e2e8f0);
+      background: #fff;
+      color: var(--text, #1e293b);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .inv-tab:hover {
+      border-color: var(--navy, #0f2544);
+      background: #f8fafc;
+    }
+    .inv-tab.active {
+      background: var(--navy, #0f2544);
+      color: #fff;
+      border-color: var(--navy, #0f2544);
+    }
+    .inv-tab-count {
+      font-size: 0.78rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 37, 68, 0.1);
+      color: inherit;
+    }
+    .inv-tab.active .inv-tab-count {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .inv-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .inv-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      flex: 1;
+    }
+    .inv-search {
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+    }
+    .inv-table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border, #e2e8f0);
+      box-shadow: 0 2px 10px rgba(15, 37, 68, 0.04);
+    }
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .inv-table th {
+      text-align: left;
+      padding: 0.8rem 0.9rem;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .inv-table td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .inv-table tbody tr:hover {
+      background: #f8fafc;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-warn {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .status-info {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .inv-actions {
+      display: flex;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .btn-xs {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+    }
+    .btn-xs:hover { background: #f1f5f9; }
+    .btn-xs.danger { color: #b91c1c; border-color: #fecaca; }
+    .btn-xs.danger:hover { background: #fef2f2; }
+    .inv-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+    }
+    .inv-empty {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Cargando inventario...</p>
+  </div>
+
+  <div class="dashboard" id="dashboardApp" style="display:none;">
+    <!-- Header -->
+    <header class="dash-header">
+      <div class="dash-header-left">
+        <a href="../" class="logo" style="display: flex; align-items: center;">
+          <img src="../assets/images/logo.png" alt="Costa College" style="height: 40px; width: auto;">
+        </a>
+        <nav class="dash-nav">
+          <a href="inventario.html" class="active">📦 Inventario</a>
+          <a href="reservas.html">📅 Reservas</a>
+          <a href="admin.html">⚙️ Administración</a>
+        </nav>
+      </div>
+      <div class="dash-user">
+        <div class="dash-user-info">
+          <span class="dash-user-name" id="userName">Administrador</span>
+          <span class="dash-user-role" id="userRole">admin</span>
+        </div>
+        <div class="dash-user-avatar" id="userAvatar">A</div>
+        <button class="dash-logout" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <main class="dash-content">
+      <div class="dash-title">
+        <h1>📦 Inventario Tecnológico — Costa College</h1>
+        <p>Panel de Dirección y Administración para revisar el estado de Chromebooks, Laboratorio, Salas y Activos Generales</p>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">📊</div>
+          <div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Activos</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div>
+            <div class="stat-value" id="statOperativos">0</div>
+            <div class="stat-label">Operativos</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">⚠️</div>
+          <div>
+            <div class="stat-value" id="statProblemas">0</div>
+            <div class="stat-label">Con Problemas / Revisión</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">💻</div>
+          <div>
+            <div class="stat-value" id="statChromebooks">0</div>
+            <div class="stat-label">Chromebooks</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Apartados Tabs -->
+      <div class="inv-tabs" id="invTabs">
+        <button class="inv-tab active" data-cat="chromebooks">
+          💻 Chromebooks <span class="inv-tab-count" id="count-chromebooks">0</span>
+        </button>
+        <button class="inv-tab" data-cat="computacion">
+          🖥️ Sala de Computación <span class="inv-tab-count" id="count-computacion">0</span>
+        </button>
+        <button class="inv-tab" data-cat="salas">
+          🏫 Salas <span class="inv-tab-count" id="count-salas">0</span>
+        </button>
+        <button class="inv-tab" data-cat="general">
+          📦 General <span class="inv-tab-count" id="count-general">0</span>
+        </button>
+      </div>
+
+      <!-- Filters & Actions -->
+      <div class="inv-toolbar">
+        <div class="inv-filters">
+          <input type="text" id="invSearch" class="form-input inv-search" placeholder="Buscar por serie, modelo, sala, asignación...">
+          <select id="invSubFilter" class="form-input" style="width: auto; min-width: 160px;">
+            <option value="">Todos los subgrupos</option>
+          </select>
+          <select id="invEstadoFilter" class="form-input" style="width: auto; min-width: 150px;">
+            <option value="">Todos los estados</option>
+            <option value="OPERATIVO">Operativo</option>
+            <option value="PROBLEMAS">Con Problemas</option>
+            <option value="EN REVISIÓN">En Revisión</option>
+            <option value="DE BAJA">De Baja</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="btnAddItem">+ Agregar Activo</button>
+      </div>
+
+      <!-- Table -->
+      <div class="inv-table-wrap">
+        <table class="inv-table">
+          <thead id="invTableHead"></thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+        <div class="inv-empty hidden" id="invEmpty">No se encontraron activos con los filtros actuales.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Crear / Editar -->
+  <div class="modal-overlay" id="invModal">
+    <div class="modal" style="max-width: 680px; width: 95%;">
+      <div class="modal-header">
+        <h3 id="invModalTitle">Agregar Activo</h3>
+        <button class="modal-close" onclick="closeInvModal()">&times;</button>
+      </div>
+      <form id="invForm">
+        <div class="modal-body">
+          <input type="hidden" id="invItemId">
+          <div class="inv-modal-grid" id="invFormFields"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeInvModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="invSaveBtn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/inventario.js"></script>
+</body>
+</html>

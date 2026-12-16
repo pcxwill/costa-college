@@ -12,7 +12,11 @@ const AUTH_CONFIG = {
   measurementId: "G-CE9Q0Z8ZY9"
 };
 
-const API_URL = window.API_URL || 'https://costa-college-api.onrender.com/api';
+const API_URL = window.API_URL || (
+  ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? 'http://localhost:3001/api'
+    : 'https://costa-college-api.onrender.com/api'
+);
 
 // State
 let currentUser = null;
@@ -174,9 +178,17 @@ async function apiFetch(path, options = {}) {
 
 // ── Auth State Handlers ─────────────────────────────────────────────
 function onAuthSuccess() {
-  // If on login page, redirect to reservas
-  if (window.location.pathname.endsWith('/intranet/') || 
-      window.location.pathname.endsWith('/intranet/index.html')) {
+  const path = window.location.pathname;
+  const isAdmin = userProfile?.rol === 'admin';
+
+  // If on login page, redirect based on role (admin -> inventario, profesor -> reservas)
+  if (path.endsWith('/intranet/') || path.endsWith('/intranet/index.html')) {
+    window.location.href = isAdmin ? 'inventario.html' : 'reservas.html';
+    return;
+  }
+
+  // Prevent non-admin users from accessing admin-only pages
+  if ((path.includes('inventario.html') || path.includes('admin.html')) && !isAdmin) {
     window.location.href = 'reservas.html';
   }
 }
@@ -184,7 +196,7 @@ function onAuthSuccess() {
 function onAuthRequired() {
   // If on a protected page, redirect to login
   const path = window.location.pathname;
-  if (path.includes('reservas.html') || path.includes('admin.html')) {
+  if (path.includes('reservas.html') || path.includes('inventario.html') || path.includes('admin.html')) {
     window.location.href = '/intranet/';
   }
 }

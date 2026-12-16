@@ -27,14 +27,11 @@ async function initDashboard() {
   document.getElementById('userRole').textContent = userProfile.rol || 'profesor';
   document.getElementById('userAvatar').textContent = (userProfile.nombre || 'P')[0].toUpperCase();
 
-  // Show admin section if admin
+  // Show admin navigation links if admin
   if (userProfile.rol === 'admin') {
-    document.getElementById('adminSection').classList.remove('hidden');
     document.getElementById('navAdmin').classList.remove('hidden');
-    document.getElementById('navAdmin').addEventListener('click', (e) => {
-      e.preventDefault();
-      document.getElementById('adminSection').scrollIntoView({ behavior: 'smooth' });
-    });
+    const navInv = document.getElementById('navInventario');
+    if (navInv) navInv.classList.remove('hidden');
   }
 
   // Load config
@@ -51,13 +48,6 @@ async function initDashboard() {
 
   // Setup form
   setupReservationForm();
-
-  // Setup admin tabs
-  setupAdminTabs();
-
-  // Set today's date as admin filter default
-  const adminFiltroFecha = document.getElementById('adminFiltroFecha');
-  if (adminFiltroFecha) adminFiltroFecha.value = todayStr();
 
   hideLoading();
 }
@@ -177,7 +167,7 @@ function selectDate(dateStr) {
 // ── Populate Form ───────────────────────────────────────────────────
 function populateFormSelects() {
   const depSelect = document.getElementById('formDependencia');
-  const bloqueSelect = document.getElementById('formBloque');
+  const bloqueSelect = document.querySelector('.bloque-select');
   const adminDepSelect = document.getElementById('adminFiltroDep');
 
   CONFIG.dependencias.forEach(dep => {
@@ -196,7 +186,7 @@ function populateFormSelects() {
     const opt = document.createElement('option');
     opt.value = b.id;
     opt.textContent = `Bloque ${b.id}: ${b.horario}`;
-    bloqueSelect.appendChild(opt);
+    if (bloqueSelect) bloqueSelect.appendChild(opt);
   });
 
   depSelect.addEventListener('change', () => {
@@ -254,9 +244,23 @@ function renderAvailability(data, filterDepId) {
         `;
         row.addEventListener('click', () => {
           document.getElementById('formDependencia').value = dep.id;
-          document.getElementById('formBloque').value = bloque.id;
+          
+          const selects = Array.from(document.querySelectorAll('.bloque-select'));
+          if (selects.some(s => s.value == bloque.id)) {
+            showToast(`El bloque ${bloque.id} ya está en la selección.`, 'warning');
+            return;
+          }
+          
+          let emptySelect = selects.find(s => s.value === '');
+          if (!emptySelect) {
+            window.addBloqueRow();
+            const newSelects = document.querySelectorAll('.bloque-select');
+            emptySelect = newSelects[newSelects.length - 1];
+          }
+          
+          emptySelect.value = bloque.id;
           document.getElementById('formCurso').focus();
-          showToast(`Bloque ${bloque.id} seleccionado. Complete el formulario.`, 'info');
+          showToast(`Bloque ${bloque.id} agregado. Complete el formulario.`, 'info');
         });
       } else {
         row.className = 'slot-occupied';
@@ -283,34 +287,52 @@ function setupReservationForm() {
     const btn = document.getElementById('submitReserva');
     const fecha = document.getElementById('formFecha').value;
     const dependencia_id = document.getElementById('formDependencia').value;
-    const bloque = document.getElementById('formBloque').value;
+    const selects = document.querySelectorAll('.bloque-select');
+    const bloques = Array.from(selects).map(s => parseInt(s.value)).filter(b => !isNaN(b));
+    const uniqueBloques = [...new Set(bloques)];
+    
     const curso = document.getElementById('formCurso').value;
     const asignatura = document.getElementById('formAsignatura').value;
     const actividad = document.getElementById('formActividad').value;
 
     if (!fecha) { showToast('Seleccione una fecha en el calendario', 'warning'); return; }
     if (!dependencia_id) { showToast('Seleccione una dependencia', 'warning'); return; }
-    if (!bloque) { showToast('Seleccione un bloque horario', 'warning'); return; }
+    if (uniqueBloques.length === 0) { showToast('Seleccione al menos un bloque horario', 'warning'); return; }
 
     btn.disabled = true;
     btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto;"></div>';
 
+    let successCount = 0;
+    let errorMsgs = [];
+
     try {
-      const res = await apiFetch('/reservas', {
-        method: 'POST',
-        body: JSON.stringify({ fecha, bloque: parseInt(bloque), dependencia_id, curso, asignatura, actividad })
-      });
+      await Promise.all(uniqueBloques.map(async (bloque) => {
+        const res = await apiFetch('/reservas', {
+          method: 'POST',
+          body: JSON.stringify({ fecha, bloque, dependencia_id, curso, asignatura, actividad })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          successCount++;
+        } else {
+          errorMsgs.push(`B${bloque}: ${data.message || data.error || 'Error'}`);
+        }
+      }));
 
-      const data = await res.json();
-
-      if (res.ok) {
-        showToast('✅ Reserva creada exitosamente', 'success');
+      if (successCount > 0) {
+        showToast(`✅ ${successCount} bloque(s) reservado(s) exitosamente`, 'success');
         document.getElementById('reservaForm').reset();
+        
+        // Remove extra block rows
+        document.querySelectorAll('.bloque-row:not(:first-child)').forEach(r => r.remove());
+
         document.getElementById('formFecha').value = fecha; // Keep date
         await loadMyReservations();
         loadAvailability(fecha);
-      } else {
-        showToast(data.message || data.error || 'Error al crear reserva', 'error');
+      }
+      
+      if (errorMsgs.length > 0) {
+        showToast('Errores: ' + errorMsgs.join(', '), 'error', 6000);
       }
     } catch (e) {
       showToast('Error de conexión con el servidor', 'error');
@@ -636,3 +658,29 @@ document.addEventListener('click', (e) => {
     e.target.classList.remove('show');
   }
 });
+
+// Row adding for multiple blocks
+window.addBloqueRow = function() {
+  const container = document.getElementById('bloquesContainer');
+  const firstSelect = container.querySelector('.bloque-select');
+  if (!firstSelect) return;
+  
+  const newRow = document.createElement('div');
+  newRow.className = 'bloque-row';
+  newRow.style.cssText = 'display: flex; gap: var(--space-2); margin-bottom: var(--space-2);';
+  
+  const newSelect = firstSelect.cloneNode(true);
+  newSelect.value = '';
+  
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'btn btn-danger';
+  removeBtn.style.padding = '0 var(--space-3)';
+  removeBtn.textContent = '-';
+  removeBtn.title = 'Quitar bloque';
+  removeBtn.onclick = function() { newRow.remove(); };
+  
+  newRow.appendChild(newSelect);
+  newRow.appendChild(removeBtn);
+  container.appendChild(newRow);
+};
